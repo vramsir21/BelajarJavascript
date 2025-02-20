@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello JavaScript</title>
+</head>
+<body style="padding-bottom: 30000px;">
+
+    <h1 id="title" class="title text">Hello, I'm JavaScript</h1>
+    <p class="text">Nice to meet you</p>
+
+    <button id="ubahTitleInline" onclick="document.getElementById('title').innerHTML = 'Ubah Title Inline'">Ubah Title Inline</button>
+    <button id="ubahTitleInternal">Ubah Title Internal</button>
+
+    <hr>
+
+    <button class="tombol">Hijau</button>
+    <button class="tombol">Merah</button>
+    <button class="tombol">Biru</button>
+
+    <div class="tombol">
+        <p>Paragraf 1</p>
+        <p>Paragraf 2</p>
+    </div>
+
+    <script>
+        // function changeText() {
+        //     const heading = document.querySelector('h1');
+        //     const paragraph = document.querySelector('p');
+
+        //     heading.textContent = "Hello Again, from JavaScript!";
+        //     paragraph.textContent = "Nice to meet you too!";
+        // }
+
+        // document.getElementById('title').innerHTML = '<a href="#">Hai</a>';
+
+        // document.querySelector('.text').innerHTML = '<a href="#">Halo</a>';
+
+        // document.querySelectorAll('.text').innerHTML = '<a href="#">Halo</a>';
+        
+        // console.log(document.querySelectorAll('.text'));
+
+        // document.querySelectorAll('.text').forEach(function (elm){
+        //     elm.innerHTML = 'Text Index';
+        // })
+
+        document.getElementById('ubahTitleInternal').addEventListener('click', function(e){
+            document.getElementById('title').innerHTML = 'Ubah Title Internal';
+        })
+
+        document.querySelectorAll('.tombol').forEach(function(elm){
+            elm.addEventListener('click', function(e){
+                // console.log(e);
+                document.getElementById('title').innerHTML = e.target.innerHTML;
+            })
+        })
+        document.querySelectorAll('.tombol').forEach(function(elm){
+            elm.addEventListener('hover', function(e){
+                // console.log(e);
+                document.getElementById('title').innerHTML = e.target.innerHTML;
+            })
+        })
+    </script>
+
+    <hr>
+
+    <h2>Kalkulasi</h2>
+
+    <p>
+        9 + 7 = <span id="hasil"></span>
+    </p>
+
+    <button id="hitung-hasil">Hitung Hasil</button>
+
+    <script>
+        document.getElementById('hitung-hasil').addEventListener('click', function(e){
+            document.getElementById('hasil').innerHTML = 9 + 7;
+        })
+    </script>
+
+    <hr>
+
+    <h2>Variabel</h2>
+
+    <script>
+        var x = 10; // mendeklarasikan nilai dengan skup global (cara lama pendeklarasian)
+        let X = 5; // mendeklarasikan nilai dengan skup sesuai posisi
+        let y = 5; // mendeklarasikan nilai dengan skup sesuai posisi
+        const z = x + y; // mendeklarasikan nilai konstan / tetap / tidak bisa diubah lagi
+        
+
+    </script>
+
+    
+
+</body>
+</html>
